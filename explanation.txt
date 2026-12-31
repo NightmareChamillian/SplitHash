@@ -1,19 +1,24 @@
 I had a dream about this hash function after playing around with photographs in my archive galleries late into one night.
 
-Essentially, it operates off two lists of numbers. For the sake of an example they'll be listed 1-1,000. The first list will be kept in numerical order, but the second
-list will be shuffled randomly according to a seed-- the seed is the important part here.
+Essentially, it operates off two lists of numbers. For the sake of an example they'll be listed 1-1,000. The first list will be kept in numerical 
+order, but the second list will be shuffled randomly according to a seed-- the seed is the important part here.
 
-Next is the hash input. We'll say it is an array of N value, X1, X2, X3 ... Xn-1, Xn. We will start in an entirely arbitrary place on one of the two arrays, let's just 
-say the first element of the shuffled array. We'll traverse X1 elements down this array, then retreive the number at that position. Next, we'll find where that number exists in
-the sorted array, and traverse X2 elements from there, looping if we hit the end of either arrays. Again, we'll take that number, find where it exists back in the shuffled array,
+Next is the hash input. We'll say it is an array of N value, X1, X2, X3 ... Xn-1, Xn. We will start in an entirely arbitrary place on one of the two 
+arrays, let's just say the first element of the shuffled array. We'll traverse X1 elements down this array, then retreive the number at that position.
+Next, we'll find where that number exists in the sorted array, and traverse X2 elements from there, looping if we hit the end of either arrays. Again,
+we'll take that number, find where it exists back in the shuffled array,
 and go X3 elements down, until we hit Xn. 
 
-From here the dream moved onto other stuff, so whatever we do next, is unimportant. maybe we just return the number once we're done with traversals. Maybe we add up all the numbers
-we've hit and then take the modulo of that as a return value.
+From here the dream moved onto other stuff, so whatever we do next, is unimportant. maybe we just return the number once we're done with traversals. 
+Maybe we add up all the numbers we've hit and then take the modulo of that as a return value.
 
-Regardless, the runtime is approximately (m/2)*n, where M is the length of the shuffled/nonshuffled arrays, and N is the length of the input array. M is divided by 2 here because
-the average case for swapping arrays will only take us halfway through either parent arrays. I could probably get it lower than m/2 if I use binary search to find the elements of the nonshuffled arrays, to m/(1+ln(m)) I think? But I don't see myself doing that because I see no real-world uses for this hashfunction, other than fun and bragging rights.
+Regardless, the runtime is approximately (m/2)*n, where M is the length of the shuffled/nonshuffled arrays, and N is the length of the input array. M 
+is divided by 2 here because the average case for swapping arrays will only take us halfway through either parent arrays. I could probably get it lower
+than m/2 if I use binary search to find the elements of the nonshuffled arrays, to m/(1+ln(m)) I think? But I don't see myself doing that because 
+this hash function is never going to be as efficient as almost any other method. Maybe this function might have some small use by merit of the fact
+that it's so absudly convoluted that nobody in their right mind could easily crack it, but this is mostly for fun and bragging rights.
 
-On that note, I will be implementing this in C, then a proprietary programming language by a friend of mine, for the sole purpose of said bragging rights.
+On that note, I will be implementing this in C, and then later a proprietary programming language made by a friend of mine, for the sole purpose of said 
+bragging rights.
 
 
